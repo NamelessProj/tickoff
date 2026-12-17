@@ -90,4 +90,4 @@ On Windows, `.cargo/config.toml` raises the stack size. Without it, Slint debug 
 
 ## License
 
-Mit, see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).
