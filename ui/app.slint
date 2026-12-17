@@ -1,0 +1,27 @@
+import { VerticalBox, ScrollView } from "std-widgets.slint";
+import { Navbar } from "components/navbar.slint";
+import { AddForm } from "components/add-form.slint";
+import { Logic } from "logic.slint";
+import { TodoRow } from "components/todo-row.slint";
+
+export {Logic}
+
+export component App inherits Window {
+    title: "Todo App";
+    preferred-height: 480px;
+    preferred-width: 720px;
+
+    VerticalBox {
+        Navbar {}
+
+        AddForm {}
+
+        ScrollView {
+            VerticalBox {
+                spacing: 15px;
+    
+                for todo in Logic.todos : TodoRow {todo: todo;}
+            }
+        }
+    }
+}

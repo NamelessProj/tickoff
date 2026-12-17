@@ -1,0 +1,13 @@
+export struct TodoItem {
+    id: int,
+    title: string,
+    description: string,
+    done: bool,
+}
+
+export global Logic {
+    in-out property <[TodoItem]> todos;
+    
+    callback add-todo(string, string); // title, description
+    callback toggle(int);
+}

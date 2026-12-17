@@ -1,0 +1,16 @@
+[package]
+name = "todo-slint"
+version = "0.1.0"
+edition = "2024"
+description = "A small desktop to-do app written in Rust."
+license = "MIT"
+
+[dependencies]
+slint = "1.19.0"
+
+[build-dependencies]
+slint-build = "1.19.0"
+
+[profile.release]
+codegen-units = 1
+lto = true
