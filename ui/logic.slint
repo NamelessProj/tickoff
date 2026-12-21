@@ -19,6 +19,8 @@ export global Logic {
     in-out property <[Project]> projects;
     in-out property <Project> current-project;
     in-out property <Screen> screen: projects.length == 0 ? Screen.add-project : Screen.projects;
+
+    in property <string> app-name;
     
     callback add-todo(int, string, string); // project_id, title, description
     callback add-project(string, string); // title, description
