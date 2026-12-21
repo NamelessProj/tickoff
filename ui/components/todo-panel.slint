@@ -1,0 +1,27 @@
+import { AddTodoForm } from "add-todo-form.slint";
+import { Logic } from "../logic.slint";
+import { TodoRow } from "todo-row.slint";
+import { TodoPanelHeader } from "todo-panel-header.slint";
+import { ScrollView } from "std-widgets.slint";
+
+export component TodoPanel inherits VerticalLayout {
+    spacing: 16px;
+
+    TodoPanelHeader {
+        project: Logic.current-project;
+    }
+
+    AddTodoForm {
+        project-id: Logic.current-project.id;
+    }
+
+    ScrollView {
+        VerticalLayout {
+            for todo in Logic.todos : VerticalLayout {
+                if todo.project-id == Logic.current-project.id : TodoRow {
+                    todo: todo;
+                }
+            }
+        }
+    }
+}

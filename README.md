@@ -1,22 +1,25 @@
 # Todo Slint
 
-A small desktop to-do app written in Rust with [Slint](https://slint.dev) for the interface.
+A small desktop to-do app written in Rust, with [Slint](https://slint.dev) for the interface.
 
 I built it to learn Slint. It's my first project with it, so it's simple and still growing, but the basics work.
 
 
 ## What it does
 
-- Add a to-do with a title (required) and a description (optioonal).
+- Create projects, each with a name (required) and a description (optional).
+- Pick a project from the list on the left to open it. A new project opens right away.
+- Add to-dos to the selected project with a title (required) and a description (optional).
 - Tick a to-do on or off to mark it done.
-- Scroll through your list when it gets long.
+- Each project only shows its own to-dos.
+- Long names get cut off with "..." so the list stays tidy.
+- With no projects yet, the app opens straight on the "new project" page.
 
 
 ## What it doesn't do yet
 
-- Your list isn't saved. Close the app and it's gone.
-- No deleting or editing
-- The top bar is a red placeholder.
+- Nothing is saved. Close the app and everythinf is gone.
+- No deleting or editing, for projects or to-dos.
 
 
 ## Getting started
@@ -65,20 +68,34 @@ Rebuild normally if you rename a property or callback that Rust code uses.
 
 ```
 src/
-    main.rs                 Starts the app and handles "add" and "toggle"
-    todo.rs                 The Todo struct (the Rust side of the data)
+    main.rs         Starts the app and wires up the callbacks
+    class.rs        Rust-side data (Todo, TodoProject)
+    help.rs         Small helpers
 ui/
-    app.slint               The main window
-    logic.slint             TodoItem struct + the logic global (shared state and callback)
-    components/
-        navbar.slint        Top bar
-        add-form.slint      Title/description inputs and the add button
-        todo-row.slint      One row in the list
-build.rs                    Compiles the .slint files at build time
+    app.slint       Main window and page switching
+    logic.slint     Shared structs and the Logic global (state + callback)
+    components/     One file per piece of UI (project list, to-do panel, forms, row)
+build.rs            Compiles the .slint files at build time
 ```
 
-The UI never edits data directly. It calls `Logic.add-todo` and `Logic-toggle`,
-and the Rust code in `main.rs` updates the list and pushes the change back into the Slint model.
+The UI never edits data directly. It calls `Logic.add-todo`, `Logic.add-project` and `Logic-toggle`.
+The Rust code in `main.rs` updates its own list and pushes the change back into the Slint models.
+
+Which project's to-dos you see is decided on the Slint side. Every to-do carries a `project-id`,
+and the panel only shows the ones that match `Logic.current-project`.
+
+
+## Continuous integration
+
+A GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on pull requests.
+It checks formatting and clippy, then builds and tests on Linux and Windows.
+
+Before opening a PR, you can run the same checks locally:
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
 
 
 ## Editor setup

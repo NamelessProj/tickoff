@@ -1,0 +1,30 @@
+import { Button, LineEdit } from "std-widgets.slint";
+import { Logic } from "../logic.slint";
+
+export component AddTodoForm inherits HorizontalLayout {
+    in property <int> project-id;
+
+    spacing: 16px;
+
+    title-input := LineEdit {
+        width: 258px;
+        placeholder-text: "Task name (required)";
+        edited(text) => { self.text = Logic.clamp(text, 40); }
+    }
+    description-input := LineEdit {
+        width: 328px;
+        placeholder-text: "Description (optional)";
+        edited(text) => { self.text = Logic.clamp(text, 200); }
+    }
+
+    Button {
+        text: "Add";
+        width: 76px;
+        enabled: title-input.text != "";
+        clicked => {
+            Logic.add-todo(project-id, title-input.text, description-input.text);
+            title-input.text = "";
+            description-input.text = "";
+        }
+    }
+}
