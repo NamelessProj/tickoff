@@ -1,8 +1,9 @@
 [package]
-name = "todo-slint"
-version = "0.1.0"
+name = "tickoff"
+version = "1.0.0"
 edition = "2024"
 description = "A small desktop to-do app written in Rust."
+repository = "https://github.com/NamelessProj/tickoff"
 license = "MIT"
 
 [dependencies]

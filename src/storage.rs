@@ -5,7 +5,15 @@ use std::{
     path::PathBuf,
 };
 
-use crate::class::{Todo, TodoProject};
+use crate::{
+    class::{Todo, TodoProject},
+    constant,
+};
+
+const EXT_TEMP: &str = "tmp";
+const EXT_JSON: &str = "json";
+const SUFFIX_BROKEN: &str = "json.broken";
+const PROJECTS_FOLDER: &str = "projects";
 
 /// What one project file looks like on disk.
 #[derive(Deserialize)]
@@ -22,15 +30,15 @@ struct ProjectFileRef<'a> {
 }
 
 fn projects_dir() -> Result<PathBuf> {
-    let dirs = directories::ProjectDirs::from("", "", "my-todo")
+    let dirs = directories::ProjectDirs::from("", constant::APP_ORGANIZATION, constant::APP_NAME)
         .ok_or_else(|| Error::new(ErrorKind::NotFound, "no home directory"))?;
-    let dir = dirs.data_dir().join("projects");
+    let dir = dirs.data_dir().join(PROJECTS_FOLDER);
     fs::create_dir_all(&dir)?;
     Ok(dir)
 }
 
 fn project_path(id: u32) -> Result<PathBuf> {
-    Ok(projects_dir()?.join(format!("project-{id}.json")))
+    Ok(projects_dir()?.join(format!("project-{id}.{EXT_JSON}")))
 }
 
 pub fn load_all() -> Result<(Vec<TodoProject>, Vec<Todo>)> {
@@ -39,7 +47,7 @@ pub fn load_all() -> Result<(Vec<TodoProject>, Vec<Todo>)> {
 
     for entry in fs::read_dir(projects_dir()?)? {
         let path = entry?.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+        if path.extension().and_then(|e| e.to_str()) != Some(EXT_JSON) {
             continue; // Skip .tmp and .broken files
         }
 
@@ -52,7 +60,7 @@ pub fn load_all() -> Result<(Vec<TodoProject>, Vec<Todo>)> {
             }
             Err(e) => {
                 eprintln!("Skipping {}: {e}", path.display());
-                fs::rename(&path, path.with_extension("json.broken"))?;
+                fs::rename(&path, path.with_extension(SUFFIX_BROKEN))?;
             }
         }
     }
@@ -78,7 +86,7 @@ pub fn save_project(projects: &[TodoProject], todos: &[Todo], project_id: u32) -
     };
 
     let path = project_path(project_id)?;
-    let tmp = path.with_extension("json.tmp");
+    let tmp = path.with_extension(EXT_TEMP);
 
     // Write a temp file, then swap it in, so crash can't leave half a file
     fs::write(&tmp, serde_json::to_string_pretty(&file)?)?;
