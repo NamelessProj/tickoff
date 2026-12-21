@@ -7,7 +7,7 @@ use std::{cell::RefCell, error::Error, rc::Rc};
 mod class;
 mod help;
 
-use class::{TodoProject, Todo};
+use class::{Todo, TodoProject};
 
 slint::include_modules!();
 
@@ -54,10 +54,12 @@ fn main() -> Result<(), Box<dyn Error>> {
             let title = title.trim();
             let description = description.trim();
 
-            if title.is_empty() { return; }
-    
+            if title.is_empty() {
+                return;
+            }
+
             let mut list = todos.borrow_mut();
-    
+
             let todo = Todo {
                 id: help::get_id(&list),
                 project_id: project_id as u32,
@@ -65,7 +67,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 description: (!description.is_empty()).then(|| description.to_string()),
                 done: false,
             };
-    
+
             model.push(TodoItem::from(&todo));
             list.push(todo);
         }
