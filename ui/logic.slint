@@ -1,13 +1,28 @@
 export struct TodoItem {
     id: int,
+    project-id: int,
     title: string,
     description: string,
     done: bool,
 }
 
+export struct Project {
+    id: int,
+    title: string,
+    description: string,
+}
+
+export enum Screen { projects, todos, add-project }
+
 export global Logic {
     in-out property <[TodoItem]> todos;
+    in-out property <[Project]> projects;
+    in-out property <Project> current-project;
+    in-out property <Screen> screen: projects.length == 0 ? Screen.add-project : Screen.projects;
     
-    callback add-todo(string, string); // title, description
+    callback add-todo(int, string, string); // project_id, title, description
+    callback add-project(string, string); // title, description
     callback toggle(int);
+
+    pure callback clamp(string, int) -> string; // text, max value
 }
