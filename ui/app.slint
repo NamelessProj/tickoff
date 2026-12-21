@@ -1,27 +1,34 @@
 import { VerticalBox, ScrollView } from "std-widgets.slint";
-import { Navbar } from "components/navbar.slint";
-import { AddForm } from "components/add-form.slint";
-import { Logic } from "logic.slint";
-import { TodoRow } from "components/todo-row.slint";
+import { ProjectList } from "components/project-list.slint";
+import { TodoPanel } from "components/todo-panel.slint";
+import { Logic, Screen } from "logic.slint";
+import { AddProjectForm } from "components/add-project-form.slint";
 
-export {Logic}
+export { Logic }
 
 export component App inherits Window {
     title: "Todo App";
-    preferred-height: 480px;
-    preferred-width: 720px;
+    icon: @image-url("img/icon.png");
+    preferred-height: 1080px;
+    preferred-width: 1920px;
+
+    private property <bool> wide: self.width >= 700px;
+    private property <Screen> effective-screen: Logic.projects.length == 0 ? Screen.add-project : Logic.screen;
 
     VerticalBox {
-        Navbar {}
+        if wide : HorizontalLayout {
+            spacing: 44px;
 
-        AddForm {}
-
-        ScrollView {
-            VerticalBox {
-                spacing: 15px;
-    
-                for todo in Logic.todos : TodoRow {todo: todo;}
+            ProjectList {
+                width: 17%;
             }
+
+            if effective-screen != Screen.add-project: TodoPanel { }
+            if effective-screen == Screen.add-project: AddProjectForm { }
         }
+
+        if !wide && effective-screen == Screen.projects : ProjectList {}
+        if !wide && effective-screen == Screen.todos : TodoPanel {}
+        if !wide && effective-screen == Screen.add-project : AddProjectForm {}
     }
 }
