@@ -1,0 +1,39 @@
+import { Logic, Screen } from "../logic.slint";
+import { ProjectRow } from "project-row.slint";
+import { ScrollView, Button } from "std-widgets.slint";
+
+export component ProjectList inherits Rectangle {
+    background: #ffffff0a;
+    border-radius: 10px;
+    drop-shadow-color: #00000006;
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-x: 2px;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 44px;
+    
+        Text {
+            text: "Projects";
+            font-size: 1.8rem;
+            font-weight: FontWeight.light;
+        }
+    
+        ScrollView {
+            VerticalLayout {
+                for project in Logic.projects : ProjectRow {
+                    height: 44px;
+                    project: project;
+                }
+            }
+        }
+    
+        Button {
+            text: "+ New project";
+            enabled: Logic.screen != Screen.add-project;
+            clicked => {
+                Logic.screen = Screen.add-project;
+            }
+        }
+    }
+}
