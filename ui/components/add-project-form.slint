@@ -1,0 +1,27 @@
+import { LineEdit, Button } from "std-widgets.slint";
+import { Logic, Screen } from "../logic.slint";
+
+export component AddProjectForm inherits VerticalLayout {
+    alignment: center;
+    spacing: 16px;
+
+    title-input := LineEdit {
+        placeholder-text: "Project name";
+        edited(text) => { self.text = Logic.clamp(text, 40); }
+    }
+    description-input := LineEdit {
+        placeholder-text: "Description (optional)";
+        edited(text) => { self.text = Logic.clamp(text, 200); }
+    }
+
+    Button {
+        text: "Create project";
+        enabled: title-input.text != "";
+        clicked => {
+            Logic.add-project(title-input.text, description-input.text);
+            Logic.screen = Screen.projects;
+            title-input.text = "";
+            description-input.text = "";
+        }
+    }
+}
