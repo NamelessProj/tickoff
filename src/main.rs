@@ -5,6 +5,7 @@ use slint::{Model, ModelRc, SharedString, VecModel};
 use std::{cell::RefCell, error::Error, rc::Rc};
 
 mod class;
+mod constant;
 mod help;
 mod storage;
 
@@ -60,6 +61,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let projects: Rc<RefCell<Vec<TodoProject>>> = Rc::new(RefCell::new(loaded_projects));
 
     let logic = app.global::<Logic>();
+
+    logic.set_app_name(SharedString::from(constant::APP_NAME));
 
     logic.set_todos(ModelRc::from(todo_model.clone()));
     logic.set_projects(ModelRc::from(project_model.clone()));
