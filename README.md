@@ -1,4 +1,4 @@
-# Todo Slint
+# Tickoff
 
 A small desktop to-do app written in Rust, with [Slint](https://slint.dev) for the interface.
 
@@ -24,18 +24,19 @@ I built it to learn Slint. It's my first project with it, so it's simple and sti
 
 ## Where the data lives
 
-Each project gets its own JSON file, `project-<id>.json`, holding the project and it's to-dos. The files sit in a `projects` folder inside the app's data directory:
+Each project gets its own JSON file, `project-<id>.json`, holding the project and its to-dos. The files sit in a `projects` folder inside the app's data directory:
+
 | OS | Location |
 | --- | --- |
-| Windows | `%APPDATA%\my-todo\data\projects` |
-| macOS | `~/Library/Application Support/my-todo/projects` |
-| Linux | `~/.local/share/my-todo/projects` |
+| Windows | `%APPDATA%\NamelessProj\Tickoff\data\projects` |
+| macOS | `~/Library/Application Support/NamelessProj.Tickoff/projects` |
+| Linux | `~/.local/share/tickoff/projects` |
 
 The app saves after every change: adding a project, adding a to-do, or ticking one.
 
 Saves go to a `.tmp` file first and are then renamed over the real one, so a crash mid-save can't leave half a file behind.
 If a file can't be read when the app starts, it gets renamed to `project-<id>.json.broken` and skipped, and the rest still load.
-Your data isn'r deleted, so you can open the `.broken` file and fix it by hand.
+Your data isn't deleted, so you can open the `.broken` file and fix it by hand.
 
 If a save fails, the app prints the error to stderr and keeps running.
 
@@ -51,8 +52,8 @@ If a save fails, the app prints the error to stderr and keeps running.
 ### Run it
 
 ```sh
-git clone https://github.com/NamelessProj/todo_slint.git
-cd todo_slint
+git clone https://github.com/NamelessProj/tickoff.git
+cd tickoff
 cargo run
 ```
 
@@ -89,6 +90,7 @@ src/
     main.rs         Starts the app and wires up the callbacks
     class.rs        Rust-side data (Todo, TodoProject)
     storage.rs      Loads and saves projects as JSON files
+    constant.rs     App name, organization and other shared constants
     help.rs         Small helpers
 ui/
     app.slint       Main window and page switching
@@ -97,7 +99,7 @@ ui/
 build.rs            Compiles the .slint files at build time
 ```
 
-The UI never edits data directly. It calls `Logic.add-todo`, `Logic.add-project` and `Logic-toggle`.
+The UI never edits data directly. It calls `Logic.add-todo`, `Logic.add-project` and `Logic.toggle`.
 The Rust code in `main.rs` updates its own list and pushes the change back into the Slint models.
 
 Which project's to-dos you see is decided on the Slint side. Every to-do carries a `project-id`,
