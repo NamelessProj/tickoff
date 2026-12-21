@@ -13,13 +13,31 @@ I built it to learn Slint. It's my first project with it, so it's simple and sti
 - Tick a to-do on or off to mark it done.
 - Each project only shows its own to-dos.
 - Long names get cut off with "..." so the list stays tidy.
+- Everything is saved to disk, so your projects and to-dos are still there next time. On launch the app opens the first project.
 - With no projects yet, the app opens straight on the "new project" page.
 
 
 ## What it doesn't do yet
 
-- Nothing is saved. Close the app and everythinf is gone.
 - No deleting or editing, for projects or to-dos.
+
+
+## Where the data lives
+
+Each project gets its own JSON file, `project-<id>.json`, holding the project and it's to-dos. The files sit in a `projects` folder inside the app's data directory:
+| OS | Location |
+| --- | --- |
+| Windows | `%APPDATA%\my-todo\data\projects` |
+| macOS | `~/Library/Application Support/my-todo/projects` |
+| Linux | `~/.local/share/my-todo/projects` |
+
+The app saves after every change: adding a project, adding a to-do, or ticking one.
+
+Saves go to a `.tmp` file first and are then renamed over the real one, so a crash mid-save can't leave half a file behind.
+If a file can't be read when the app starts, it gets renamed to `project-<id>.json.broken` and skipped, and the rest still load.
+Your data isn'r deleted, so you can open the `.broken` file and fix it by hand.
+
+If a save fails, the app prints the error to stderr and keeps running.
 
 
 ## Getting started
@@ -70,6 +88,7 @@ Rebuild normally if you rename a property or callback that Rust code uses.
 src/
     main.rs         Starts the app and wires up the callbacks
     class.rs        Rust-side data (Todo, TodoProject)
+    storage.rs      Loads and saves projects as JSON files
     help.rs         Small helpers
 ui/
     app.slint       Main window and page switching
@@ -83,6 +102,8 @@ The Rust code in `main.rs` updates its own list and pushes the change back into 
 
 Which project's to-dos you see is decided on the Slint side. Every to-do carries a `project-id`,
 and the panel only shows the ones that match `Logic.current-project`.
+
+Storage uses `serde` and `serde_json` for the files and `directories` to find the right folder on each OS.
 
 
 ## Continuous integration

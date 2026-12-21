@@ -1,20 +1,25 @@
+use serde::{Deserialize, Serialize};
+
 pub trait HasId {
     fn id(&self) -> u32;
 }
 
-#[derive(Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Todo {
     pub id: u32,
     pub project_id: u32,
     pub title: String,
+    #[serde(default)]
     pub description: Option<String>,
+    #[serde(default)]
     pub done: bool,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct TodoProject {
     pub id: u32,
     pub title: String,
+    #[serde(default)]
     pub description: Option<String>,
 }
 
