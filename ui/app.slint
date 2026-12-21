@@ -16,6 +16,11 @@ export component App inherits Window {
     private property <Screen> effective-screen: Logic.projects.length == 0 ? Screen.add-project : Logic.screen;
 
     VerticalBox {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+
         if wide : HorizontalLayout {
             spacing: 44px;
 
