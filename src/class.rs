@@ -21,6 +21,8 @@ pub struct TodoProject {
     pub title: String,
     #[serde(default)]
     pub description: Option<String>,
+    pub count_check: u32,
+    pub count_uncheck: u32,
 }
 
 macro_rules! impl_has_id {

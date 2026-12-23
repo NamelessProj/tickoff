@@ -3,17 +3,24 @@ import { Project } from "../logic.slint";
 export component TodoPanelHeader inherits VerticalLayout {
     in property <Project> project;
 
-    spacing: 8px;
+    spacing: 4px;
 
     Text {
         text: project.title;
         font-weight: FontWeight.bold;
-        font-size: 2rem;
+        font-size: 28px;
+    }
+
+    Text {
+        text: "\{project.count-uncheck} open · \{project.count-check} done";
+        font-weight: FontWeight.normal;
+        font-size: 14px;
+        color: #5B6470;
     }
 
     Text {
         text: project.description;
         font-weight: FontWeight.light;
-        font-size: 1.5rem;
+        font-size: 14px;
     }
 }

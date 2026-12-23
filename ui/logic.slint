@@ -10,6 +10,8 @@ export struct Project {
     id: int,
     title: string,
     description: string,
+    count-check: int,
+    count-uncheck: int,
 }
 
 export enum Screen { projects, todos, add-project }
@@ -22,9 +24,16 @@ export global Logic {
 
     in property <string> app-name;
     
-    callback add-todo(int, string, string); // project_id, title, description
+    // Project
     callback add-project(string, string); // title, description
-    callback toggle(int);
+    callback edit-project(int, string, string); // project_id, title, description
+    callback delete-project(int); // project_id
 
-    pure callback clamp(string, int) -> string; // text, max value
+    // Todo
+    callback add-todo(int, string, string); // project_id, title, description
+    callback edit-todo(int, string, string); // todo_id, title, description
+    callback toggle-todo(int); // todo_id
+    callback delete-todo(int); // todo_id
+
+    pure callback clamp(string, int) -> string; // text, max
 }
