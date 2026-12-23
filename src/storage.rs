@@ -92,3 +92,10 @@ pub fn save_project(projects: &[TodoProject], todos: &[Todo], project_id: u32) -
     fs::write(&tmp, serde_json::to_string_pretty(&file)?)?;
     fs::rename(tmp, path)
 }
+
+pub fn delete_project(project_id: u32) -> Result<()> {
+    match fs::remove_file(project_path(project_id)?) {
+        Err(e) if e.kind() != ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
+}
