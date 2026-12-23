@@ -7,7 +7,7 @@ export component TodoRow inherits Rectangle {
     HorizontalBox {
         CheckBox {
             checked: todo.done;
-            toggled => {Logic.toggle(todo.id);}
+            toggled => { Logic.toggle-todo(todo.id); }
         }
 
         VerticalBox {
