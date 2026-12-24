@@ -1,8 +1,8 @@
-import { Project, Logic, Screen } from "../logic.slint";
+import { ProjectSlint, Logic, Screen } from "../logic.slint";
 import { VerticalBox } from "std-widgets.slint";
 
 export component ProjectRow inherits Rectangle {
-    in property <Project> project;
+    in property <ProjectSlint> project;
     private property <bool> is-current: Logic.current-project.id == project.id;
 
     ContextMenuArea {

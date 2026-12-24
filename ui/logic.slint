@@ -1,4 +1,4 @@
-export struct TodoItem {
+export struct TodoSlint {
     id: int,
     project-id: int,
     title: string,
@@ -6,7 +6,7 @@ export struct TodoItem {
     done: bool,
 }
 
-export struct Project {
+export struct ProjectSlint {
     id: int,
     title: string,
     description: string,
@@ -17,9 +17,9 @@ export struct Project {
 export enum Screen { projects, todos, add-project }
 
 export global Logic {
-    in-out property <[TodoItem]> todos;
-    in-out property <[Project]> projects;
-    in-out property <Project> current-project;
+    in-out property <[TodoSlint]> todos;
+    in-out property <[ProjectSlint]> projects;
+    in-out property <ProjectSlint> current-project;
     in-out property <Screen> screen: projects.length == 0 ? Screen.add-project : Screen.projects;
 
     in property <string> app-name;

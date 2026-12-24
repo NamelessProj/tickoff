@@ -1,8 +1,8 @@
-import { TodoItem, Logic } from "../logic.slint";
+import { TodoSlint, Logic } from "../logic.slint";
 import { HorizontalBox, CheckBox, VerticalBox } from "std-widgets.slint";
 
 export component TodoRow inherits Rectangle {
-    in property <TodoItem> todo;
+    in property <TodoSlint> todo;
 
     HorizontalBox {
         CheckBox {
