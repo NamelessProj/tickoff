@@ -5,6 +5,31 @@ A small desktop to-do app written in Rust, with [Slint](https://slint.dev) for t
 I built it to learn Slint. It's my first project with it, so it's simple and still growing, but the basics work.
 
 
+## Download
+
+Grab the latest build from the [Release page](https://github.com/NamelessProj/tickoff/releases/latest).
+
+| File | What it is |
+| --- | --- |
+| `tickoff-<version>-windows-x86_64.exe` | Windows app, ready to run. Download and double-click. |
+| `tickoff-<version>-windows-x86_64.zip` | The same Windows `.exe`, compressed for a smaller download. |
+| `tickoff-<version>-linux-x86_64.tar.gz` | Linux binary, compressed |
+
+The "Source code" archives the GitHub adds to each release contain the source only, not a runnable app.
+
+**Windows:** Windows SmartScreen may warn about an unrecognized app because the `.exe` isn't signed. Choose "More info", then "Run anyway".
+
+**Linux:**
+```sh
+tar -xzf tickoff-<version>-linux-x86_64.tar.gz
+./tickoff
+```
+
+If you get "permission denied", run `chmod +x tickoff`. The app needs the fontconfig and xkbcommon librairies, which most desktop distros already have.
+
+**macOS:** there is no prebuilt binary yet. [Build it from source](#getting-started).
+
+
 ## What it does
 
 - Create projects, each with a name (required) and a description (optional).
@@ -51,6 +76,10 @@ If a save fails, the app prints the error to stderr and keeps running.
 
 - **Rust 1.85 or newer.** The project uses the 2024 edition. Install it with [rustup](https://www.rust-lang.org/learn/get-started).
 - **On Windows:** the Visual Studio C++ Build Tools, which rustup will point you to during install.
+- **On Linux:** the fontconfig and xkbcommon development packages. On Debian or Ubuntu:
+    ```sh
+    sudo apt-get install -y libfontconfig-dev libxkbcommon-dev
+    ```
 
 
 ### Run it
@@ -125,6 +154,21 @@ cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 ```
+
+
+## Releasing
+
+Releases are automated by [`.github/workflows/release.yml`](.github/workflows/release.yml).
+
+1. Bump `version` in `Cargo.toml`, run `cargo build` so `Cargo.lock` updates, and merge both to `main`.
+2. Tag that commit with the same version and push the tag:
+    ```sh
+    git tag v1.0.1
+    git push origin v1.0.1
+    ```
+
+The tag must match the version in `Cargo.toml` (`v1.0.1` for `1.0.1`), otherwise the workflow stops.
+It then runs the tests on Linux and Windows, builds releaes binaries, and publishes a GiHub release with the downloads above and the auto-generated notes.
 
 
 ## Editor setup
