@@ -1,6 +1,6 @@
 use slint::{ComponentHandle, Model, SharedString, Weak};
 
-use crate::{App, Logic, Project, TodoItem, class::Todo, help, state::AppState};
+use crate::{App, Logic, ProjectSlint, TodoSlint, class::Todo, help, state::AppState};
 
 pub fn on_add(state: &AppState, app: &App) {
     let state = state.clone();
@@ -77,15 +77,15 @@ fn add(
 
     state
         .project_model
-        .set_row_data(project_index, Project::from(&project));
-    state.todo_model.push(TodoItem::from(&todo));
+        .set_row_data(project_index, ProjectSlint::from(&project));
+    state.todo_model.push(TodoSlint::from(&todo));
     todo_list.push(todo);
 
     super::save(&project_list, &todo_list, project_id as u32);
 
     if let Some(app) = app_weak.upgrade() {
         app.global::<Logic>()
-            .set_current_project(Project::from(&project));
+            .set_current_project(ProjectSlint::from(&project));
     }
 }
 
@@ -119,7 +119,7 @@ fn edit(state: &AppState, todo_id: i32, title: SharedString, description: Shared
 
     state
         .todo_model
-        .set_row_data(todo_index, TodoItem::from(&*todo));
+        .set_row_data(todo_index, TodoSlint::from(&*todo));
 
     let project_id = todo.project_id;
     super::save(&project_list, &todo_list, project_id);
@@ -144,7 +144,7 @@ fn toggle(state: &AppState, app_weak: &Weak<App>, todo_id: i32) {
         todo.done = !todo.done;
         state
             .todo_model
-            .set_row_data(todo_index, TodoItem::from(&*todo));
+            .set_row_data(todo_index, TodoSlint::from(&*todo));
         todo.done
     };
 
@@ -163,13 +163,13 @@ fn toggle(state: &AppState, app_weak: &Weak<App>, todo_id: i32) {
 
     state
         .project_model
-        .set_row_data(project_index, Project::from(&project));
+        .set_row_data(project_index, ProjectSlint::from(&project));
 
     super::save(&project_list, &todo_list, project_id);
 
     if let Some(app) = app_weak.upgrade() {
         app.global::<Logic>()
-            .set_current_project(Project::from(&project));
+            .set_current_project(ProjectSlint::from(&project));
     }
 }
 
@@ -200,7 +200,7 @@ fn delete(state: &AppState, app_weak: &Weak<App>, todo_id: i32) {
         project.count_uncheck = project.count_uncheck.saturating_sub(1);
     }
 
-    let updated_project = Project::from(&*project);
+    let updated_project = ProjectSlint::from(&*project);
     state
         .project_model
         .set_row_data(project_index, updated_project.clone());
