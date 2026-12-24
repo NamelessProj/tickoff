@@ -11,7 +11,7 @@ mod help;
 mod state;
 mod storage;
 
-use class::{Todo, TodoProject};
+use class::{Project, Todo};
 
 use crate::state::AppState;
 
@@ -22,17 +22,17 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let (loaded_projects, loaded_todos) = storage::load_all()?;
     let todo_model = Rc::new(VecModel::from(
-        loaded_todos.iter().map(TodoItem::from).collect::<Vec<_>>(),
+        loaded_todos.iter().map(TodoSlint::from).collect::<Vec<_>>(),
     ));
     let project_model = Rc::new(VecModel::from(
         loaded_projects
             .iter()
-            .map(Project::from)
+            .map(ProjectSlint::from)
             .collect::<Vec<_>>(),
     ));
 
     let todos: Rc<RefCell<Vec<Todo>>> = Rc::new(RefCell::new(loaded_todos));
-    let projects: Rc<RefCell<Vec<TodoProject>>> = Rc::new(RefCell::new(loaded_projects));
+    let projects: Rc<RefCell<Vec<Project>>> = Rc::new(RefCell::new(loaded_projects));
 
     let logic = app.global::<Logic>();
 

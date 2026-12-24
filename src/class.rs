@@ -16,7 +16,7 @@ pub struct Todo {
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct TodoProject {
+pub struct Project {
     pub id: u32,
     pub title: String,
     #[serde(default)]
@@ -33,4 +33,4 @@ macro_rules! impl_has_id {
     };
 }
 
-impl_has_id!(Todo, TodoProject);
+impl_has_id!(Todo, Project);

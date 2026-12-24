@@ -1,6 +1,6 @@
 use slint::{ComponentHandle, Model, SharedString, Weak};
 
-use crate::{App, Logic, Project, Screen, class::TodoProject, help, state::AppState, storage};
+use crate::{App, Logic, ProjectSlint, Screen, class::Project, help, state::AppState, storage};
 
 pub fn on_add(state: &AppState, app: &App) {
     let state = state.clone();
@@ -41,7 +41,7 @@ fn add(state: &AppState, app_weak: &Weak<App>, title: SharedString, description:
 
     let mut project_list = state.projects.borrow_mut();
 
-    let project = TodoProject {
+    let project = Project {
         id: help::get_id(&project_list),
         title: title.to_string(),
         description: (!description.is_empty()).then(|| description.to_string()),
@@ -51,7 +51,7 @@ fn add(state: &AppState, app_weak: &Weak<App>, title: SharedString, description:
 
     let id = project.id;
 
-    let item = Project::from(&project);
+    let item = ProjectSlint::from(&project);
     state.project_model.push(item.clone());
     project_list.push(project);
     super::save(&project_list, &state.todos.borrow(), id);
@@ -91,7 +91,7 @@ fn edit(
         Some(description.to_string())
     };
 
-    let updated_project = Project::from(&*project);
+    let updated_project = ProjectSlint::from(&*project);
 
     let id = project_id as u32;
 

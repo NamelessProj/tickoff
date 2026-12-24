@@ -6,7 +6,7 @@ use std::{
 };
 
 use crate::{
-    class::{Todo, TodoProject},
+    class::{Project, Todo},
     constant,
 };
 
@@ -18,14 +18,14 @@ const PROJECTS_FOLDER: &str = "projects";
 /// What one project file looks like on disk.
 #[derive(Deserialize)]
 struct ProjectFile {
-    project: TodoProject,
+    project: Project,
     todos: Vec<Todo>,
 }
 
 /// Same shape, but borrows the data so saving doesn't clone anything.
 #[derive(Serialize)]
 struct ProjectFileRef<'a> {
-    project: &'a TodoProject,
+    project: &'a Project,
     todos: Vec<&'a Todo>,
 }
 
@@ -41,7 +41,7 @@ fn project_path(id: u32) -> Result<PathBuf> {
     Ok(projects_dir()?.join(format!("project-{id}.{EXT_JSON}")))
 }
 
-pub fn load_all() -> Result<(Vec<TodoProject>, Vec<Todo>)> {
+pub fn load_all() -> Result<(Vec<Project>, Vec<Todo>)> {
     let mut projects = Vec::new();
     let mut todos = Vec::new();
 
@@ -72,7 +72,7 @@ pub fn load_all() -> Result<(Vec<TodoProject>, Vec<Todo>)> {
     Ok((projects, todos))
 }
 
-pub fn save_project(projects: &[TodoProject], todos: &[Todo], project_id: u32) -> Result<()> {
+pub fn save_project(projects: &[Project], todos: &[Todo], project_id: u32) -> Result<()> {
     let Some(project) = projects.iter().find(|p| p.id == project_id) else {
         return Err(Error::new(ErrorKind::NotFound, "unknown project"));
     };
