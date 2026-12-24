@@ -11,6 +11,8 @@ I built it to learn Slint. It's my first project with it, so it's simple and sti
 - Pick a project from the list on the left to open it. A new project opens right away.
 - Add to-dos to the selected project with a title (required) and a description (optional).
 - Tick a to-do on or off to mark it done.
+- Edit a project's or a to-do's title and description.
+- Delete a project (with all its to-dos) or a single to-do.
 - Each project only shows its own to-dos.
 - Long names get cut off with "..." so the list stays tidy.
 - Everything is saved to disk, so your projects and to-dos are still there next time. On launch the app opens the first project.
@@ -19,7 +21,7 @@ I built it to learn Slint. It's my first project with it, so it's simple and sti
 
 ## What it doesn't do yet
 
-- No deleting or editing, for projects or to-dos.
+- Editing and deleting are implemented in the Rust code, but the interface doesn't expose them yet.
 
 
 ## Where the data lives
@@ -32,7 +34,9 @@ Each project gets its own JSON file, `project-<id>.json`, holding the project an
 | macOS | `~/Library/Application Support/NamelessProj.Tickoff/projects` |
 | Linux | `~/.local/share/tickoff/projects` |
 
-The app saves after every change: adding a project, adding a to-do, or ticking one.
+The app saves after every change: adding, editing or deleting a project or a to-do, or ticking one.
+
+Deleting a project also removes its `project-<id>.json` file.
 
 Saves go to a `.tmp` file first and are then renamed over the real one, so a crash mid-save can't leave half a file behind.
 If a file can't be read when the app starts, it gets renamed to `project-<id>.json.broken` and skipped, and the rest still load.
@@ -87,20 +91,22 @@ Rebuild normally if you rename a property or callback that Rust code uses.
 
 ```
 src/
-    main.rs         Starts the app and wires up the callbacks
-    class.rs        Rust-side data (Todo, TodoProject)
-    storage.rs      Loads and saves projects as JSON files
+    handlers/       Callbacks, grouped by domain (todo, project)
+    main.rs         Starts the app and loads data
+    class.rs        Rust-side data (Todo, Project)
     constant.rs     App name, organization and other shared constants
     help.rs         Small helpers
+    state.rs        Shared app state and the Rust <-> Slint conversions
+    storage.rs      Loads and saves projects as JSON files
 ui/
-    app.slint       Main window and page switching
-    logic.slint     Shared structs and the Logic global (state + callback)
     components/     One file per piece of UI (project list, to-do panel, forms, row)
+    app.slint       Main window and page switching
+    logic.slint     Shared structs and the Logic global (state + callbacks)
 build.rs            Compiles the .slint files at build time
 ```
 
-The UI never edits data directly. It calls `Logic.add-todo`, `Logic.add-project` and `Logic.toggle`.
-The Rust code in `main.rs` updates its own list and pushes the change back into the Slint models.
+The UI never edits the data directly. It calls callbacks on the `Logic` global (`add-todo`, `toggle-todo`, `edit-project`, `delete-project`, and so on).
+Each callback is registered in [`src/handlers`](./src/handlers/), which updates the shared lists held in `AppState` ([`state.rs`](./src/state.rs)), saves, and pushes the change back into the Slint models.
 
 Which project's to-dos you see is decided on the Slint side. Every to-do carries a `project-id`,
 and the panel only shows the ones that match `Logic.current-project`.
